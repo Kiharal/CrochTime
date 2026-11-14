@@ -59,7 +59,6 @@ def verify_api_key(Authorization: str = Header("")):
 @app.post('/createTable',
           dependencies=[Depends(verify_api_key)])
 async def receive_data(requestTasks: IncomingTasks, background_tasks: BackgroundTasks):
-    print(requestTasks)
     if not requestTasks.laravel_tasks:
         raise HTTPException(
             status_code=422,

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Jobs\createTimetableJob;
 use App\Models\Task;
 use App\Models\Timetable;
+use App\Models\Timetable_task;
 use DB;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Log;
@@ -46,27 +47,25 @@ class TaskController extends Controller
 
     public function viewTable($id){
         //validate user
-        //check if value exists
-        try{
-            $timetable = Timetable::with('tasks')->findOrFail($id);
-            //Handle lack of tasks
-            $tasks = $timetable->tasks()->exists() ? true : $timetable->markFailed();
-            $current = $timetable->tasks()
-                    ->where('is_extra', false)
-                    ->paginate(10, '*', 'currentPage');
-            
-            $extra = $timetable->tasks()
-                    ->where('is_extra', true)
-                    ->paginate(10, '*', 'extraPage');
+        
+        $current = Timetable_task::where('timetable_id', '=', $id)
+        ->where('is_extra', false)
+        ->paginate(10, '*', 'currentPage');
+        
+        $extra = Timetable_task::where('timetable_id', '=', $id)
+        ->where('is_extra', true)
+        ->paginate(10, '*', 'extraPage');
 
-        }
-        catch(ModelNotFoundException $e){
-            Log::info("Model doesn't exist", ['error' => $e]);
-            return response()->json(['message' => 'This item does not exist, biatch']);
+        //check if value exists
+        if($current->total() + $extra->total() == 0){
+            //Handle lack of tasks
+            Timetable::findOrFail($id)->markFailed();
+            return redirect()->route('task.index')->withErrors(['message' => 'no tasks for today']);
         }
         
+        
         //render values
-        return view('welcome', compact('tasks', 'current', 'extra'));
+        return view('welcome', compact('current', 'extra'));
 
     }
 }

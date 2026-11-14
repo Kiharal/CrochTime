@@ -22,7 +22,7 @@
                 <tr class="grid grid-cols-1 border-t border-gray-200 place-items-center
             gap-x-10 lg:grid-cols-4">
                     <td>
-                        <a href="#">{{ $task->id }}</a>
+                        <a href="#">{{ $task->task_id }}</a>
                     </td>
                     <td>{{ $task->time_assigned }}</td>
                     <td>{{  $task->status }}</td>
@@ -54,7 +54,7 @@
                 <tr class="grid grid-cols-1 border-t border-gray-200 place-items-center
             gap-x-10 lg:grid-cols-4">
                     <td>
-                        <a href="#">{{ $task->id }}</a>
+                        <a href="#">{{ $task->task_id}}</a>
                     </td>
                     <td>{{ $task->time_assigned }}</td>
                     <td>{{  $task->status }}</td>

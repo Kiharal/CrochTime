@@ -11,6 +11,13 @@ use App\Http\Controllers\ItemController;
 //Customer level CRUD routes
 Route::get('/feed', [ItemController::class, 'index'])->name('launch');
 Route::get('/feed/{item}/post', [ItemController::class, 'show'])->name('item.show');
+Route::get('feed/@{id}/posts', [ItemController::class, 'showIndex'])->name('owner.show');
+
+//Custom Order
+Route::get('feed/@{user}/custom', [ItemController::class, 'createCustom'])
+    ->middleware('auth:customer')
+    ->name('custom.create.order');
+Route::post('feed/@{user}/custom', [ItemController::class, 'storeCustom'])->name('custom.create.store');
 
 //Cart
 Route::get('/customer/cart', [CartController::class, 'show'])->name('cart.show');

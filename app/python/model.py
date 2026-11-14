@@ -4,7 +4,7 @@ import heapq
 class DatabaseTask(BaseModel):
     id: int
     process_time: int
-    complexity: float
+    days_to_due: float
 
 
 class Task:
@@ -22,29 +22,29 @@ class Task:
         self.remainder = r
 
     def remainderable(self, processed):
-        return processed >= self.unprocessed * self.complexity
+        return processed < 1/self.complexity
 
     def reduceUnprocessed(self, time):
-        self.unprocessed = self.unprocessed - time
+        self.unprocessed = (1/self.complexity) - time
         return self.unprocessed
 
     def __repr__(self):
-        return f"({self.id}, {self.unprocessed})"
+        return f"({self.id}, {self.complexity})"
 
     def __gt__(self, other):
-        return self.unprocessed * self.complexity * -1 > other
+        return self.complexity > other
 
     def __lt__(self, other):
-        return self.unprocessed * self.complexity * -1 < other
+        return self.complexity < other
 
     def __eq__(self, other):
-        return self.unprocessed * self.complexity * -1 == other
+        return self.complexity == other
 
     def __le__(self, other):
-        return self.unprocessed * self.complexity * -1 <= other
+        return self.complexity <= other
 
     def __ge__(self, other):
-        return self.unprocessed * self.complexity * -1 >= other
+        return self.complexity >= other
     
 
 

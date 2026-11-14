@@ -23,8 +23,6 @@ return new class extends Migration
             $table->integer('price');
             $table->foreignIdFor(category::class);
             $table->string("image_path")->nullable();
-            $table->unsignedBigInteger("image_height");
-            $table->unsignedBigInteger("image_width");
             $table->integer('waist');
             $table->integer('length');
             $table->integer('chest');

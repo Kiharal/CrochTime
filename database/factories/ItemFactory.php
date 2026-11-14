@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Item;
+use finfo;
 use Unsplash\HttpClient;
 use Unsplash\Search;
 use App\Models\User;
@@ -20,9 +21,9 @@ class ItemFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    private int $pages = 1;
+    private static int $pages = 1;
 
-    public function definition(int $width=400, int $height=400): array
+    public function definition(): array
     {
         HttpClient::init([
             'applicationId' => config('services.unsplash.access'),
@@ -31,27 +32,15 @@ class ItemFactory extends Factory
             'utmSource' => config('services.unsplash.app_name'),
         ]);
 
-        $search = 'crochet';
-        $pages = $this->pages;
-        $per_page = 1;
-        $orientation = 'landscape';
-
-        $this->pages +=1;
-
-        $payload = Search::photos($search, $pages, $per_page, $orientation);
-        $result = $payload->getResults();
-
-
-        $filename = $result[0]['urls']['small'];
-
+        
+        $pages = ++static::$pages;
+        $result = Search::photos('crochet', $pages, 1, 'landscape')->getResults();
         
         return [
             'user_id' => User::factory(),
             'description' => fake()->text(500),
             'price' => 10000,
-            'image_path' => $filename,
-            'image_width' => $width,
-            'image_height' => $height,
+            'image_path' => $result[0]['urls']['small'],
             'waist' => 30,
             'length' => 30,
             'chest' => 30,
@@ -61,4 +50,5 @@ class ItemFactory extends Factory
             'is_active' => true,
         ];
     }
+
 }

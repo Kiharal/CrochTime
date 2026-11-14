@@ -34,14 +34,14 @@ class createTimetableJob implements ShouldQueue
     {
         $tasks = Task::select('tasks.id',
                                 DB::raw('(tasks.total_time - tasks.done) as process_time'),
-                                DB::raw('1/DATEDIFF(orders.due_date, CURDATE()) as complexity'))
+                                DB::raw('DATEDIFF(orders.due_date, CURDATE()) as days_to_due'))
                         ->whereIn('tasks.Status', ['pending', 'processing'])
                         ->join('cart_item', 'tasks.cart_item_id', 'cart_item.id', 'inner')
                         ->join('carts', 'cart_item.cart_id', '=', 'carts.id', 'inner')
                         ->join('orders', 'carts.order_id', '=', 'orders.id', 'inner')
                         ->get();
         $client = new createTimetable();
-        $client->submit($this->timetable, $tasks->map->only(['id', 'process_time', 'complexity'])->toArray());
+        $client->submit($this->timetable, $tasks->map->only(['id', 'process_time', 'days_to_due'])->toArray());
 
     }
 }

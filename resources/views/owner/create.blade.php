@@ -48,7 +48,7 @@
                         <summary 
                                  class="flex cursor-pointer list-none items-center justify-between rounded-md bg-white px-3 py-2 text-sm
                                         outline-1 -outline-offset-1 outline-gray-300 [&::-webkit-details-marker]:hidden">
-                            
+                            <span>Category</span>
                             <span aria-hidden="true">▾</span>
                         </summary>
                     

@@ -1,18 +1,26 @@
 from model import Task, Tasks, DatabaseTask, createTimetable
 import heapq
 
+def complexity(days, process_time):
+    return days / process_time
+
 def setTasks(items: list[DatabaseTask]):
     all_tasks = Tasks()
-    closest = {}
+    
     for item in items:
-        all_tasks.addTask(Task(
-            item.id,item.process_time,item.complexity
-            ))
-        if item.complexity >= 0.5:
-            closest[item.id] = item.complexity
-
+        new_task = Task(
+            item.id,
+            item.process_time,
+            complexity(item.days_to_due, item.process_time)
+            )
+        all_tasks.addTask(new_task)
+    
     all_tasks.heap()
-    return all_tasks, closest
+    print('le_main:')
+    for task in all_tasks.tasks:
+        print(task)
+    
+    return all_tasks
 
 class Table:
     def __init__(self, max_time=8):
@@ -37,7 +45,7 @@ class Table:
 
     def createTable(self, laravel_tasks):
         #define all tasks from given data
-        all_tasks, closest_due = setTasks(laravel_tasks)
+        all_tasks= setTasks(laravel_tasks)
 
         #Set table with appropriate time as per the number of tasks
         while not all_tasks.isEmpty():
@@ -74,10 +82,6 @@ class Table:
                    self.frontier[node['id']] = node
                    self.max_time -=node['time']
 
-                   #pop from cloest due
-                   if node['id'] in closest_due:
-                       closest_due.pop(node['id'])
-
                 continue
 
             #For the rest of the tasks in the heap:
@@ -101,17 +105,6 @@ class Table:
                 self.frontier[priority.id]['time'] += self.max_time
                 self.extra_time[priority.id]['time'] -= self.max_time
                 self.max_time = 0
-                continue
-
-            elif (priority.id in closest_due and
-                  priority.unprocessed < self.max_time):
-                closest_due.pop(priority.id)
-                node = {
-                    'id': priority.id,
-                    'time': priority.unprocessed
-                }
-                self.frontier[priority.id] = node 
-                self.max_time -= priority.unprocessed
                 continue
 
             #Check if current task time can fit fully in the available time
@@ -145,15 +138,7 @@ class Table:
                 self.addRemainder(priority, process_time)
                 continue
             #if the task costs more time that what is available
-            elif priority.id in closest_due:
-                node = {
-                    'id': priority.id,
-                    'time': self.max_time
-                }
-                self.addRemainder(priority, self.max_time)
-                self.max_time = 0
-                continue
-
+       
         #Merge any remaining values to extra time
         while not all_tasks.isEmpty():
             task =heapq.heappop(all_tasks.tasks)

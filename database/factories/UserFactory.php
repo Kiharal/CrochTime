@@ -19,7 +19,7 @@ class UserFactory extends Factory
      */
     protected static ?string $password;
 
-    private int $page = 1;
+    private static int $page = 1;
 
     /**
      * Define the model's default state.
@@ -34,15 +34,17 @@ class UserFactory extends Factory
 	        'callbackUrl'	=> 'http://localhost:8000',
 	        'utmSource' => config('services.unsplash.app_name')
         ]);
-        $avatar =Search::photos('headshot', $this->page, 1, 'portrait')->getResults();
-        $banner = Search::photos('business banner', $this->page, 1, 'landscape')->getResults();
-        $this->page += 1;
+        $pages = ++static::$page;
+        
+        $avatar =Search::photos('headshot', $pages, 1, 'portrait')->getResults();
+        $banner = Search::photos('business banner', $pages, 1, 'landscape')->getResults();
 
         return [
             'name' => fake()->name(),
+            'username' => fake()->userName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
-            'avatar' => $avatar[0]['urls']['raw'],
+            'avatar' => $avatar[0]['urls']['small'],
             'banner'=>$banner[0]['urls']['raw'],
             'role' => 'crocheter',
             'password' => static::$password ??= Hash::make('password'),

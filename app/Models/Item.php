@@ -20,8 +20,6 @@ class Item extends Model
         'price',
         'category_id',
         'image_path',
-        'image_width',
-        'image_height',
         'waist',
         'length',
         'chest',
@@ -37,7 +35,7 @@ class Item extends Model
         ];
     }
 
-    function user()
+    public function user()
     {
         return $this->belongsTo(User::class);
     }

@@ -28,7 +28,7 @@ class Timetable_task extends Model
 
     public function taskDetail(): BelongsTo
     {
-        return $this->belongsTo(Task::class);
+        return $this->belongsTo(Task::class, 'task_id');
     }
 
     public function markCompleted(): void

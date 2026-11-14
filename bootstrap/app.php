@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(function (Request $request){
             $middlewares = $request->route()?->gatherMiddleware() ?? [];
 
-            return in_array('guest:customer', $middlewares) ?
+            return in_array('auth:customer', $middlewares) ?
                 route('customer.login') :
                 route('login');
         });
@@ -29,7 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(function (Request $request){
             $middlewares = $request->route() ?->gatherMiddleware() ?? [];
             dd($middlewares);
-            return in_array('auth:customer', $middlewares) ?
+            return in_array('guest:customer', $middlewares) ?
                 route('launch') :
                 route('task.index');
         });
