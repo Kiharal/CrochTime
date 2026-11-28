@@ -48,6 +48,23 @@ class ItemController extends Controller
         return view('owner.show', compact('items', 'user'));
     
     }
+
+    public function getPrices(int $id){
+        if(Auth::guard('customer')->guest()){
+            redirect()->route('customer.login');
+        }
+        
+        if(category::where('id',$id)->exists() && Auth::guard('customer')->check()){
+            $category = category::findOrFail($id);
+            return [
+                'category' => $category->category,
+                'min' =>$category->min_price,
+                'max' =>$category->max_price
+                ];
+        }
+
+        abort(403);
+    }
     
     public function createCustom(User $user){
         if(Auth::guard('customer')->guest()){
@@ -99,7 +116,7 @@ class ItemController extends Controller
                 'chest' => 20,
                 'user_id' => $user->id,
                 'like_count' => 0 ,
-                'is_active' => true
+                'is_active' => false
             ]);
             $cart =Cart::create([
                 'status' => 'pending'
@@ -130,9 +147,10 @@ class ItemController extends Controller
                 'delivery' => 'John',
                 'grandtotal' => $category->max_price + 75 + 100
             ]);
+            return redirect()->route('launch')->with('success', 'Congratulations! Your request has been made and received. We are currently processing your order');
         });
     
-        return redirect()->route('launch');
+        return redirect()->route('launch')->with('error', 'Your transaction failed. Please try again');
 
     }
 

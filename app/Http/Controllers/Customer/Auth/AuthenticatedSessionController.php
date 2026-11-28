@@ -42,8 +42,8 @@ class AuthenticatedSessionController extends Controller
 
         // Deliberately not session()->invalidate(): that flushes the whole session and
         // would also log this browser out of the manufacturer guard.
-        $request->session()->regenerateToken();
+        $request->session()->invalidate();
 
-        return redirect()->route('customer.login');
+        return redirect()->route('launch');
     }
 }

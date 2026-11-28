@@ -43,11 +43,12 @@
                     </details>
                 </x-form_element>
                 <x-form_element>
-                <details class="relative mt-2">
+                <details class="relative mt-2" id="category">
                         <summary 
                                  class="flex cursor-pointer list-none items-center justify-between rounded-md bg-white px-3 py-2 text-sm
                                         outline-1 -outline-offset-1 outline-gray-300 [&::-webkit-details-marker]:hidden">
-                            <span>Category</span>
+                            <span id="category_type">Category</span>
+                            <span class="" id="category_prices"></span>
                             <span aria-hidden="true">▾</span>
                         </summary>
                     
@@ -82,32 +83,9 @@
         <div class="mt-6 flex items-center justify-center gap-x-6">
             <a href="{{ route('launch') }}" class="text-sm/6 font-semibold text-gray-900">Return</a>
             <button type="submit" class="rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-                Post Item</button>
+                Make request</button>
         </div>
         </x-form>
     </div>
-    <script>
-    const MAX = 10;
-    const dropdown = document.getElementById('colour-dropdown');
-    const boxes = [...document.querySelectorAll('.colour-checkbox')];
-    const counter = document.getElementById('colour-count');
-    const postBtn = document.getElementById('post-btn'); // add this id to your submit button
-
-    function refresh() {
-        const n = boxes.filter(b => b.checked).length;
-        counter.textContent = n;
-        boxes.forEach(b => { if (!b.checked) b.disabled = n >= MAX; });
-        postBtn.disabled = n < 1;
-    }
-    boxes.forEach(b => b.addEventListener('change', refresh));
-    refresh();
-
-    // close on outside click or Escape
-    document.addEventListener('click', e => {
-        if (dropdown.open && !dropdown.contains(e.target)) dropdown.open = false;
-    });
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') dropdown.open = false;
-    });
-</script>
+    
 </x-layout>

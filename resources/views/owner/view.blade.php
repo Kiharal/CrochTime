@@ -1,6 +1,6 @@
 <x-layout>
     <x-slot name="nav">
-        <x-nav-block>
+        <x-nav-block class="nav-block">
                 <x-nav-link href="#">Check yarn</x-nav-link>
                 <x-nav-link href="#">Check sent orders</x-nav-link>
                 <x-nav-link href=" {{ route('item.create') }} ">Add new Item</x-nav-link>

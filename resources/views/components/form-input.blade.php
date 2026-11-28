@@ -31,6 +31,7 @@
         type="radio"
         value="{{ $category->id }}"
         name="category"
+        data-url="{{ route('category.prices', $category->id) }}"
         class="w-8 h-8 rounded-md bg-white-100 border-black-100 bg-white py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300"
     >{{ $category->category }}
     

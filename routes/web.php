@@ -14,6 +14,7 @@ Route::get('/feed/{item}/post', [ItemController::class, 'show'])->name('item.sho
 Route::get('feed/@{id}/posts', [ItemController::class, 'showIndex'])->name('owner.show');
 
 //Custom Order
+Route::get('feed/category/{id}/prices', [ItemController::class, 'getPrices'])->name('category.prices');
 Route::get('feed/@{user}/custom', [ItemController::class, 'createCustom'])
     ->middleware('auth:customer')
     ->name('custom.create.order');
