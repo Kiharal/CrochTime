@@ -22,6 +22,7 @@ Route::post('feed/@{user}/custom', [ItemController::class, 'storeCustom'])->name
 
 //Cart
 Route::get('/customer/cart', [CartController::class, 'show'])->name('cart.show');
+Route::get('/check/cart', [CartController::class, 'check_session'])->name('cart.check');
 Route::post('/customer/cart/add', [CartController::class, 'addItem'])->name('cart.add');
 Route::post('/customer/cart/remove', [CartController::class, 'removeItem'])->name('cart.remove');
 Route::post('cart/store/order', [CartController::class, 'store'])->name('cart.store');

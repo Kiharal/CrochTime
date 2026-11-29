@@ -17,6 +17,10 @@ use Validator;
 class CartController extends Controller
 {
     public function show(){
+        if(Auth::guard('customer')->guest()){
+            return redirect()->route('customer.login');
+        }
+
         $cart = session('cart');
         $subTotal = 0;
         $total = 0;
@@ -31,6 +35,10 @@ class CartController extends Controller
         session(['cart' => $cart]);
 
         return view('customer.checkout', ['cart' => $cart, 'total' =>$subTotal]);
+    }
+
+    public function check_session(){
+        return [session()->exists('cart') && count(session('cart')) > 0];
     }
 
 
@@ -186,6 +194,8 @@ class CartController extends Controller
                     ]);
                 
                 $cart->update(['order_id' => $order->id]);
+
+                session()->forget('cart');
 
             });
 

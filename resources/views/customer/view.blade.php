@@ -115,7 +115,13 @@
 
               </button>
             <p class="inline">Add to cart</p>
-            <p class="inline p-3 text-white rounded-full" id="item_count"></p>
+            @if (session()->has("cart.{$item->id}"))
+              <p class="inline bg-yellow-600 p-3 text-white rounded-full" id="item_count">
+                {{ json_encode(session("cart.{$item->id}.qty")) }}
+              </p>
+            @else
+              <p class="inline p-3 text-white rounded-full" id="item_count"></p>
+            @endif
 
             <button 
               class="inline p-2 hover:bg-green-500 hover:text-white rounded-full"
