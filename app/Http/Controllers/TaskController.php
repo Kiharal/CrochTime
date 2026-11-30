@@ -18,7 +18,6 @@ class TaskController extends Controller
                 ->with('cartItem.cart.order:id,cart_id,due_date')
                 ->get(10);
         
-        
         return view('owner.view', ["tasks"=>$tasks]);
     }
 

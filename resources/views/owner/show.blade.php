@@ -1,14 +1,10 @@
 <x-layout>
   <div>
+    
     <x-slot:nav>
-        <x-nav-block>
-            <x-nav-link href="{{ route('launch') }}">Home</x-nav-link>
-            
-            <a  href="{{ route('custom.create.order', $user) }}" class="create">Custom order</a>
-            
-
-        </x-nav-block>
+      <x-customer-nav href="{{ route('launch') }}" class="hover:cursor-pointer"/>
     </x-slot:nav>
+    
     
         <!-- Determine what is in customer nav block -->
         <!-- Must have a cart to redirect to current orders -->

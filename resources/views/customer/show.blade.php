@@ -37,7 +37,7 @@
             <div class=" border-l-2 border-gray-500 place-items-center p-0 block grid grid-cols-1">
                 <a
                 href="{{ route('launch') }}"
-                class="top-0 left 0 m-5 px-3 py-1.5 rounded-full sticky z-10 hover:cursor-pointer hover:bg-amber-950 hover:text-white">
+                class="top-0 left 0 text-red-900 font-bold bg-red-200 m-5 px-3 py-1.5 rounded-full sticky z-10 hover:cursor-pointer hover:font-medium hover:bg-amber-950 hover:text-white">
                     Close
                 </a>
                 
