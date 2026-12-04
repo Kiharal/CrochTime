@@ -11,7 +11,11 @@ class Cart_Item extends Model
     protected $fillable = [
         'cart_id',
         'item_id',
-        'quantity'
+        'quantity',
+        'waist',
+        'length',
+        'chest',
+        'units'
     ];
 
 

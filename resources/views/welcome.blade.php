@@ -10,7 +10,7 @@
             <thead class="block">
                 <tr class="block bg-green-400 text-white place-items-center
             grid place-items-center px-5 py-4 shadow-md rounded-t-lg gap-x-10
-             grid-cols-1 lg:grid-cols-4">
+             grid-cols-1 lg:grid-cols-5">
                     <th>TASK ID</th>
                     <th>Time Fow Work</th>
                     <th>Status</th>
@@ -26,11 +26,7 @@
                     </td>
                     <td>{{ $task->time_assigned }}</td>
                     <td>{{  $task->status }}</td>
-                    <td>
-                        <button type="button" id="state-change">
-                            Completed
-                        </button>
-                    </td>
+                    <x-form-completed-button href="{{ route('partial.completion', $task) }}"/>
                 </tr>
                 @endforeach
             </tbody>

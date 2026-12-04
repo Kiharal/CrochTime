@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\TableWebhookController;
 use App\Http\Controllers\TaskController;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -31,6 +32,11 @@ Route::post('/customer/cart/item/del', [CartController::class, 'deleteItem'])->n
 //Owner level routes for posts
 Route::get('/feed/post/create', [ItemController::class, 'create'])->name('item.create');
 Route::post('feed/post', [ItemController::class, 'store'])->name('item.store');
+Route::get('/completed/{task}/task', [TaskController::class, 'completed_task'])->name('completed.task');
+Route::get('/partial/{timetable_task}/completed', [TaskController::class, 'partial_completion'])->name('partial.completion');
+Route::get('/orders/requests', [OrderController::class, 'show'])->name('show.requests');
+Route::get('/orders/{cart}/data', [CartController::class, 'userShow'])->name('owner.cart');
+Route::post('/orders/{id}/requests', [OrderController::class, 'acceptCustom'])->name('owner.orders.store');
 
 
 

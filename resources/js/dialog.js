@@ -1,5 +1,7 @@
 const dialog = document.getElementById('item-dialog')
-dialog.showModal()
+if(dialog){
+    dialog.showModal()
+}
 
 addEventListener('click', (e) => {
     if(dialog.contains(e.target)){

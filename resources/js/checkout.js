@@ -1,6 +1,7 @@
       //Replace cartRecord object on client side with server side session
 //Implement safe fetch function
 const csrfToken = document.querySelector('meta[name="csrf-token"]').content
+
 async function UpdateCart(url, item){
 const response = await fetch(url, {
     method: 'POST',
@@ -11,6 +12,7 @@ const response = await fetch(url, {
 })
 return response
 }
+
 async function checkSession(){
     const response = await fetch('/check/cart', {
     method: 'GET',
@@ -22,7 +24,10 @@ async function checkSession(){
 
 const checkoutBtn = document.getElementById('checkout');
 //IF go to cart(Checkout) button is visible
-document.addEventListener('DOMContentLoaded', () => {            
+document.addEventListener('DOMContentLoaded', () => {
+    if(!checkoutBtn){
+        return;
+    }
     checkSession().
     then(response => {
         if(!response.ok){

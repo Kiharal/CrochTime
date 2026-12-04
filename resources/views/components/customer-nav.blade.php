@@ -3,6 +3,7 @@
         <a {{ $attributes->merge(['class'=>'p-0']) }}>
             <img src="{{ asset('storage/banners/welcome.jpg') }}" class="h-15 object-contain inline-block mx-auto">
         </a>
+        {{ $slot }}
         @guest('customer')
             <x-customer-button 
             class="bg-orange-900 text-yellow-600 text-bold px-5 py-4 amber hover:text-white"

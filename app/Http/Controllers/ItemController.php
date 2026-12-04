@@ -26,7 +26,7 @@ class ItemController extends Controller
         
         $items = Item::with('user:id,name,role,avatar,username')
                 ->latest()
-                ->paginate(14);
+                ->get();
 
         return view('customer.view', compact('items'));
     }
@@ -110,43 +110,24 @@ class ItemController extends Controller
                 'item_name' => $validated['item_name'],
                 'image_path' => Storage::disk('public')->put('posts/', $validated['image']),
                 'category_id' => $validated['category'],
-                'price' => 30000,
-                'waist' => 20,
-                'length' => 20,
-                'chest' => 20,
+                'price' => 0,
                 'user_id' => $user->id,
-                'like_count' => 0 ,
+                'like_count' => 0,
                 'is_active' => false
             ]);
             $cart =Cart::create([
-                'status' => 'pending'
+                'status' => 'processing',
+                'due_date' =>$due_date,
+                'customer_id' => $customer,
+                'user_id' => $user->id,
             ]);
-            $cart_item =Cart_Item::create([
+            Cart_Item::create([
                 'cart_id' => $cart->id,
                 'item_id' => $item->id,
                 'quantity' => $validated['qty'],
+                
             ]);
-            $task = Task::create([
-                        'cart_item_id' => $cart_item->id,
-                        'total_time' => $complexity,
-                        'done' => 0,
-                    ]);
-            $task->markPending();
-
-
-            Order::create([
-                'customer_id' => $customer,
-                'cart_id' => $cart->id,
-                'location' => 'Nairobi',
-                'payment' => 'mpesa',
-                'condition' => 'Good',
-                'subtotal' => $category->max_price,
-                'service' => 75,
-                'due_date' => $due_date,
-                'priority_days' => $priority_days,
-                'delivery' => 'John',
-                'grandtotal' => $category->max_price + 75 + 100
-            ]);
+            
             return redirect()->route('launch')->with('success', 'Congratulations! Your request has been made and received. We are currently processing your order');
         });
     
@@ -184,10 +165,6 @@ class ItemController extends Controller
                 'item_name' => $validated['item_name'],
                 'image_path' => $filename,
                 'category_id' => $validated['category'],
-                'price' => 30000,
-                'waist' => 20,
-                'length' => 20,
-                'chest' => 20,
                 'user_id' => $user,
                 'like_count' => 0,
                 'is_active' => true

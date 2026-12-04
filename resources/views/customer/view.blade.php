@@ -72,6 +72,7 @@
               </a>
             </p>
             <p class="text-gray-600">{{ $item->user->role }}</p>
+            <p class="font-semibold text-xl text-center block text-green-900">Ksh{{ number_format($item->price) }}</p>
           </div>
         </div>
         <div class="flex items-center gap-x-2 text-s">
