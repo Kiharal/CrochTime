@@ -16,7 +16,7 @@
       
       @elseif(session('error'))
         <div class="alert alert-error bg-red-700 text-white w-100% items-center ">
-          <p>{{ session('success') }}</p>
+          <p>{{ session('error') }}</p>
         </div>
       
       @endif

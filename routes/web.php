@@ -36,7 +36,9 @@ Route::get('/completed/{task}/task', [TaskController::class, 'completed_task'])-
 Route::get('/partial/{timetable_task}/completed', [TaskController::class, 'partial_completion'])->name('partial.completion');
 Route::get('/orders/requests', [OrderController::class, 'show'])->name('show.requests');
 Route::get('/orders/{cart}/data', [CartController::class, 'userShow'])->name('owner.cart');
+Route::get('/orders/{cart}/to/customer', [TaskController::class, 'markCustomer'])->name('owner.to.customer');
 Route::post('/orders/{id}/requests', [OrderController::class, 'acceptCustom'])->name('owner.orders.store');
+
 
 
 

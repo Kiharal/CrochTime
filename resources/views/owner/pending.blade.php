@@ -33,9 +33,9 @@
                </td>
                <td >{{$cart->due_date}}</td>
                @if($cart->order_id)
-               <td>{{ $cart->$price }}</td>
+               <td>{{ $cart->subtotal }}</td>
                <x-form-completed-button id="completed_task"
-                href="{{ route('completed.task', $cart->id) }}" active="Accept"/>
+                href="{{ route('owner.to.customer', $cart->id) }}" active="Accept"/>
                 @else
                 <td class="not_started">Undefined</td>
                 <x-form-completed-button

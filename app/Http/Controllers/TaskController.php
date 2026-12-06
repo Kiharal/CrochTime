@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Jobs\createTimetableJob;
+use App\Models\Cart;
+use App\Models\Cart_Item;
 use App\Models\Task;
 use App\Models\Timetable;
 use App\Models\Timetable_task;
@@ -20,6 +22,7 @@ class TaskController extends Controller
             ->join('items', 'cart_item.item_id', '=', 'items.id')
             ->join('orders', 'carts.order_id', '=', 'orders.id')
             ->paginate(14);
+        
         
         
         
@@ -107,5 +110,11 @@ class TaskController extends Controller
         }
         return redirect()->route('launch');
 
+    }
+
+    public function markCustomer(Cart $cart){
+        
+        $cart->markPending();
+        return redirect()->route('task.index');
     }
 }
