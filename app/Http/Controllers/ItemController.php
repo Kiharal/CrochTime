@@ -25,6 +25,7 @@ class ItemController extends Controller
     public function index(){
         
         $items = Item::with('user:id,name,role,avatar,username')
+                ->where('is_active', '=', true)
                 ->latest()
                 ->get();
 
