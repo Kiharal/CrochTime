@@ -1,31 +1,7 @@
 <x-layout>
   <div>
     <x-slot:nav>
-        <x-nav-block class="bg-teal-950">
-          <div class="right-0 items-center inline-block absolute p-5 ">
-            <img src="{{ asset('storage/banners/welcome.jpg') }}" class="h-15 object-contain inline-block mx-auto">
-            @guest('customer')
-              <x-customer-button 
-              class="bg-orange-900 text-yellow-600 text-bold px-5 py-4 amber hover:text-white"
-              href="{{ route('customer.register') }}">sign up</x-customer-button>
-              <x-customer-button 
-              class="bg-orange-900 text-yellow-600 text-bold px-5 py-4 amber hover:text-white"
-              href="{{ route('customer.login') }}">login</x-customer-button>
-            @endguest
-
-            @auth('customer')
-            <form method="POST" 
-                action="{{ route('customer.logout') }}"
-                class="p-0 inline-block "
-            >
-                @csrf
-                <button class="p-16 z-10 text-s rounded-full bg-orange-900 text-yellow-600 text-bold px-5 py-4 amber hover:text-white hover:cursor-pointer"
-                 type="submit">logout</button>
-            </form>
-            @endauth
-
-          </div>
-        </x-nav-block>
+        <x-customer-nav></x-customer-nav>
     </x-slot:nav>
     
         <!-- Determine what is in customer nav block -->
@@ -40,7 +16,7 @@
       
       @elseif(session('error'))
         <div class="alert alert-error bg-red-700 text-white w-100% items-center ">
-          <p>{{ session('success') }}</p>
+          <p>{{ session('error') }}</p>
         </div>
       
       @endif
@@ -96,6 +72,7 @@
               </a>
             </p>
             <p class="text-gray-600">{{ $item->user->role }}</p>
+            <p class="font-semibold text-xl text-center block text-green-900">Ksh{{ number_format($item->price) }}</p>
           </div>
         </div>
         <div class="flex items-center gap-x-2 text-s">
@@ -115,7 +92,13 @@
 
               </button>
             <p class="inline">Add to cart</p>
-            <p class="inline p-3 text-white rounded-full" id="item_count"></p>
+            @if (session()->has("cart.{$item->id}"))
+              <p class="inline bg-yellow-600 p-3 text-white rounded-full" id="item_count">
+                {{ json_encode(session("cart.{$item->id}.qty")) }}
+              </p>
+            @else
+              <p class="inline p-3 text-white rounded-full" id="item_count"></p>
+            @endif
 
             <button 
               class="inline p-2 hover:bg-green-500 hover:text-white rounded-full"

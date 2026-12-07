@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Task;
 use DateInterval;
 use DateTime;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -17,6 +18,10 @@ use Validator;
 class CartController extends Controller
 {
     public function show(){
+        if(Auth::guard('customer')->guest()){
+            return redirect()->route('customer.login');
+        }
+
         $cart = session('cart');
         $subTotal = 0;
         $total = 0;
@@ -29,9 +34,29 @@ class CartController extends Controller
             $subTotal += $total;
         }
         session(['cart' => $cart]);
-
+        
         return view('customer.checkout', ['cart' => $cart, 'total' =>$subTotal]);
     }
+
+    public function check_session(){
+        return [session()->exists('cart') && count(session('cart')) > 0];
+    }
+
+    
+    public function userShow(Cart $cart){
+        if(Auth::check()){
+            $items = Cart::query()
+                ->where('carts.id', $cart->id)
+                ->join('cart_item', 'carts.id', '=', 'cart_item.cart_id')
+                ->join('items', 'cart_item.item_id', '=', 'items.id')
+                ->select('items.*', 'cart_item.quantity', 'cart_item.id')
+                ->get();
+
+            return view('owner.cartShow', compact('items'));
+        }
+        abort(401);
+    }
+
 
 
     public function addItem(Request $request){
@@ -41,6 +66,7 @@ class CartController extends Controller
         $cart[$item->id] = [
             'item_name' => $item->item_name,
             'price' => $item->price,
+            'user_id' => $item->user_id,
             'qty' => ($cart[$item->id]['qty'] ?? 0) + 1,
             'complexity' =>  $item->category->max_time,
             'image_path' => $item->image_path,
@@ -122,6 +148,7 @@ class CartController extends Controller
         Validator::make(['cart' => $cart_items], [
             'cart' => 'required',
             'cart.*.item_name' => 'required',
+            'cart.*.user_id' => 'required',
             'cart.*.price' => 'required|integer',
             'cart.*.qty' =>'required|integer',
             'cart.*.total' => 'required'
@@ -136,9 +163,8 @@ class CartController extends Controller
                     return redirect()->route('cart.show')->with(['message' => 'Discrepancy in totals, please resend. t1: ' . $total . " t2:" . $request->input('subTotal')]);
             } */
 
-
-        try {
-            DB::transaction(function () use ($cart_items, $customer) {
+           try {
+               DB::transaction(function () use ($cart_items, $customer) {
                 $cart = Cart::create([
                     'status' => 'pending'
                 ]);
@@ -146,7 +172,7 @@ class CartController extends Controller
                 $total = 0 ;
                 $max_time = 0;
                 $priority_days = 4;
-
+                
                 foreach($cart_items as $item_id => $item){
                     //Determine complexity of task
 
@@ -159,16 +185,17 @@ class CartController extends Controller
                     $task = Task::create([
                         'cart_item_id' => $cart_item->id,
                         'total_time' => $item['complexity'] * $item['qty'],
+                        'user_id' => $item['user_id'],
                         'done' => 0,
                     ]);
                     $task->markPending();
-
+                    
                     $max_time = max($task->total_time, $max_time);
-
+                    
                     $total += $item['qty'] * $item['price'];
-                }
-                $due_date = new DateTime();
-                $due_date->add(new DateInterval("PT{$max_time}H"));
+                    }
+                    $due_date = new DateTime();
+                    $due_date->add(new DateInterval("PT{$max_time}H"));
                 $due_date->add(new DateInterval("P{$priority_days}D"));
 
                 $order = Order::create([
@@ -184,17 +211,19 @@ class CartController extends Controller
                     'delivery' => 'John',
                     'grandtotal' => $total + 75 + 100
                     ]);
-                
+                    
                 $cart->update(['order_id' => $order->id]);
-
-            });
-
-        }
-        catch(Throwable $e)
-        {
-            return redirect()->back()->with(['error', ('Error: ' . $e)]);
-        }
+                
+                session()->forget('cart');
+                
+                });
+                
+                }
+                catch(Exception $e)
+                {
+                    return redirect()->back()->with(['error', ('Error: ' . $e)]);
+            }
+            return redirect()->route('launch')->with(['success' => 'Order placed successfully']);
         
-        return redirect()->route('launch')->with(['success' => 'Order placed successfully']);
     }
 }

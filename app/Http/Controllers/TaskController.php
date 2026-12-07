@@ -3,28 +3,39 @@
 namespace App\Http\Controllers;
 
 use App\Jobs\createTimetableJob;
+use App\Models\Cart;
+use App\Models\Cart_Item;
 use App\Models\Task;
 use App\Models\Timetable;
 use App\Models\Timetable_task;
 use DB;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Support\Facades\Log;
-
+use Illuminate\Support\Facades\Auth;
 class TaskController extends Controller
 {
     public function index(){
-        $tasks = Task::select('*',
-                        DB::raw('total_time - done AS Work_remaining'))
-                ->with('cartItem.cart.order:id,cart_id,due_date')
-                ->get(10);
+        $tasks = Task::select('tasks.cart_item_id','tasks.total_time',  'tasks.id',
+        'tasks.Status', DB::raw('total_time - done as work_remaining'),
+        'items.item_name', 'items.image_path', 'items.description', 'items.price',
+         'cart_item.quantity','orders.due_date', 'carts.order_id')
+            ->join('cart_item', 'tasks.cart_item_id', '=', 'cart_item.id')
+            ->join('carts', 'cart_item.cart_id', '=', 'carts.id')
+            ->join('items', 'cart_item.item_id', '=', 'items.id')
+            ->join('orders', 'carts.order_id', '=', 'orders.id')
+            ->paginate(14);
         
         
-        return view('owner.view', ["tasks"=>$tasks]);
+        
+        
+        return view('owner.view', compact('tasks'));
     }
 
     public function setTable(){
+        if(!Auth::check()){
+            return redirect()->route('login');
+        }
         $timetable = Timetable::create([
-                'max_time' => 8
+                'max_time' => 8,
+                'user_id' => Auth::id(),
         ]);
         $timetable->markProcessing();
         createTimetableJob::dispatch($timetable);
@@ -67,5 +78,43 @@ class TaskController extends Controller
         //render values
         return view('welcome', compact('current', 'extra'));
 
+    }
+
+    public function completed_task($task){
+        if(!Auth::check()){
+            return redirect()->route('login');
+        }
+        $task = Task::findOrFail($task);
+        if($task->user->is(Auth::user())){
+            DB::transaction(function () use ($task) {
+                
+                $task->update([
+                    'done' => $task->total_time
+                ]);
+                $task->markCompleted();
+            });
+            return redirect()->route('task.index');
+        }
+        abort(419);
+
+    }
+
+    public function partial_completion(Timetable_task $timetable_task){
+        
+        if(Auth::check() && $timetable_task->timetable->user->is(Auth::user())){
+            $task = $timetable_task->taskDetail;
+            $task->update([
+                'done' => $timetable_task->taskDetail->done + $timetable_task->time_assigned
+            ]);
+            return redirect()->route('task.index');
+        }
+        return redirect()->route('launch');
+
+    }
+
+    public function markCustomer(Cart $cart){
+        
+        $cart->markPending();
+        return redirect()->route('task.index');
     }
 }
