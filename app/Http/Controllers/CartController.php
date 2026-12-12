@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\NewFullOrder;
 use App\Models\Cart;
 use App\Models\Cart_Item;
 use App\Models\Item;
@@ -13,6 +14,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Validator;
 
 class CartController extends Controller
@@ -212,12 +214,15 @@ class CartController extends Controller
                     'grandtotal' => $total + 75 + 100
                     ]);
                     
+                    
+                Mail::to($customer->email)->queue(
+                    new NewFullOrder($order)
+                );
                 $cart->update(['order_id' => $order->id]);
                 
                 session()->forget('cart');
                 
                 });
-                
                 }
                 catch(Exception $e)
                 {

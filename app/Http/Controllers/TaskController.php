@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Jobs\createTimetableJob;
+use App\Mail\Testmail;
 use App\Models\Cart;
 use App\Models\Cart_Item;
 use App\Models\Task;
@@ -10,6 +11,7 @@ use App\Models\Timetable;
 use App\Models\Timetable_task;
 use DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 class TaskController extends Controller
 {
     public function index(){
@@ -45,15 +47,10 @@ class TaskController extends Controller
 
     public function test(){
         
-        $request = Task::select('tasks.id',
-                                DB::raw('(tasks.total_time - tasks.done) as process_time'),
-                                DB::raw('1/DATEDIFF(orders.due_date, CURDATE())'))
-                        ->whereIn('tasks.Status', ['pending', 'processing'])
-                        ->join('cart_item', 'tasks.cart_item_id', 'cart_item.id', 'inner')
-                        ->join('carts', 'cart_item.cart_id', '=', 'carts.id', 'inner')
-                        ->join('orders', 'carts.order_id', '=', 'orders.id', 'inner')
-                        ->get();
-        dd($request->map->only(['id', 'process_time', 'complexity']));
+        Mail::to('hotmail@exampl.com')->queue(
+            new Testmail()
+        );
+        dd(1);
     }
 
     public function viewTable($id){
