@@ -79,7 +79,7 @@
                <td >{{$task->due_date}}</td>
                <td >{{ $task->work_remaining }}/{{ $task->total_time }}</td>
                <x-form-completed-button id="completed_task"
-                href="{{ route('completed.task', $task->id) }}"/>
+                href="{{ route('completed.task', [$task->id, $task->customer_id, $task->order_id]) }}"/>
            </tr>
            @endforeach
            
