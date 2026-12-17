@@ -4,21 +4,6 @@
         <x-nav-block class="nav-block">
         </x-nav-block>
     </x-slot>
-
-    
-      @if (session('success'))
-        <div class="alert alert-success bg-green-700 text-white w-100% items-center ">
-          <p>{{ session('success') }}</p>
-        </div>
-      
-      @elseif(session('error'))
-        <div class="alert alert-error bg-red-700 text-white w-100% items-center ">
-          <p>{{ session('error') }}</p>
-        </div>
-      
-      @endif
-
-
     <x-table-block>
         <thead class="block">
             <tr class="md:flex items-center gap-x-5 px-5 py-4 shadow-md rounded-t-lg bg-orange-200">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreItemRequest;
+use App\Mail\OrderRequest;
 use App\Models\Cart;
 use App\Models\Cart_Item;
 use App\Models\category;
@@ -16,6 +17,7 @@ use DateTime;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 
@@ -80,7 +82,7 @@ class ItemController extends Controller
         if(Auth::guard('customer')->guest()){
             abort(403);
         }
-        $customer = Auth::guard('customer')->id();
+        $customer = Auth::guard('customer')->user();
 
         $validated = $request->validate([
             'item_name'=>'required',
@@ -119,7 +121,7 @@ class ItemController extends Controller
             $cart =Cart::create([
                 'status' => 'processing',
                 'due_date' =>$due_date,
-                'customer_id' => $customer,
+                'customer_id' => $customer->id,
                 'user_id' => $user->id,
             ]);
             Cart_Item::create([
@@ -128,7 +130,9 @@ class ItemController extends Controller
                 'quantity' => $validated['qty'],
                 
             ]);
-            
+            Mail::to($customer->email)->queue(
+                new OrderRequest($item)
+            );
             return redirect()->route('launch')->with('success', 'Congratulations! Your request has been made and received. We are currently processing your order');
         });
     

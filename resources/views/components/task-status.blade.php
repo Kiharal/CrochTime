@@ -8,6 +8,8 @@
         <p class="completed_task">{{ $slot }}</p>
     @elseif($status == "not started")
         <p class="not-started">{{ $slot }}</p>
+    @elseif($status == "transit")
+        <p class="completed_task">{{ $slot }}</p>
     @else
         <p>{{ $slot }}</p>
     @endif

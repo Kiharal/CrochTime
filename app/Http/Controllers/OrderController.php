@@ -38,7 +38,9 @@ class OrderController extends Controller
                 $due_date->add(new DateInterval("PT{$complexity}H"))
                     ->add(new DateInterval("P{$priority_days}D"));
 
-                
+                $item->update([
+                    'price' => $validated['price']
+                ]);
                 $task = Task::create([
                         'cart_item_id' => $cart_item->id,
                         'total_time' => $complexity,
@@ -46,25 +48,36 @@ class OrderController extends Controller
                         'user_id' => Auth::id(),
                     ]);
                 $task->markPending();
+
+                if($cart->order_id){
+                    $cart->order->update([
+                        'subtotal' => $validated['price'] * $cart_item->quantity,
+                        'due_date' => $due_date,
+                        'grandtotal' => $validated['price'] + 75 + 100
+                    ]);
+                    $order = $cart->order;
+                }
+                else{
+                    $order =Order::create([
+                        'customer_id' => $customer,
+                        'cart_id' => $cart->id,
+                        'location' => 'Nairobi',
+                        'payment' => 'mpesa',
+                        'condition' => 'Good',
+                        'subtotal' => $validated['price'] * $cart_item->quantity,
+                        'service' => 75,
+                        'due_date' => $due_date,
+                        'priority_days' => $priority_days,
+                        'delivery' => 'John',
+                        'grandtotal' => $validated['price'] + 75 + 100
+                    ]);
+                }
                 
-                $order =Order::create([
-                    'customer_id' => $customer,
-                    'cart_id' => $cart->id,
-                    'location' => 'Nairobi',
-                    'payment' => 'mpesa',
-                    'condition' => 'Good',
-                    'subtotal' => $validated['price'],
-                    'service' => 75,
-                    'due_date' => $due_date,
-                    'priority_days' => $priority_days,
-                    'delivery' => 'John',
-                    'grandtotal' => $validated['price'] + 75 + 100
-                ]);
                 $cart->update([
                     'order_id' => $order->id,
                 ]);
             });
-            return redirect()->route('show.requests')->with('success', "The price for order {} has been set");
+            return redirect()->route('show.requests')->with('success', "The price for your item has been set");
         }
         return back()->with('error', 'transaction failed');
     }

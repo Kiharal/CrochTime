@@ -6,7 +6,10 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "~8.5.0",
+        "ext-exif": "*",
+        "ext-gd": "*",
+        "ext-pdo_mysql": "*",        
         "blade-ui-kit/blade-heroicons": "^2.7",
         "davidhsianturi/blade-bootstrap-icons": "^2.2",
         "edsdk/flmngr-server-php": "^1.6",
