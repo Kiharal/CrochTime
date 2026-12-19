@@ -13,7 +13,7 @@
             <a href="{{ route('customer.login') }}" class="text-sm text-indigo-600 hover:underline">
                 Already have an account?
             </a>
-            <x-customer.button>Create account</x-customer.button>
+            <x-customer.guest-button>Create account</x-customer.guest-button>
         </div>
     </form>
 </x-customer.guest-layout>

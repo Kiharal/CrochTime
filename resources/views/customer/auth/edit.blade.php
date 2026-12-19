@@ -8,7 +8,7 @@
     <div class="flex items-center justify-between">
         <form method="POST" action="{{ route('customer.verification.send') }}">
             @csrf
-            <x-customer.button>Resend verification email</x-customer.button>
+            <x-customer.guest-button>Resend verification email</x-customer.guest-button>
         </form>
 
         <div class="flex items-center gap-4 text-sm">
