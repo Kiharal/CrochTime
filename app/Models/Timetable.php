@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Timetable extends Model
 {
     protected $fillable = [
+        'user_id',
         'max_time',
         'completed_at',
         'status',
@@ -19,6 +21,11 @@ class Timetable extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Timetable_task::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function markCompleted()

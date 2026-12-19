@@ -1,4 +1,4 @@
-<x-customer.guest-layout title="Verify your email">
+<x-customer.guest-form title="Verify your email">
     <h1 class="mb-2 text-xl font-semibold">Verify your email address</h1>
     <p class="mb-4 text-sm text-gray-600">
         We sent a verification link to <strong>{{ auth('customer')->user()->email }}</strong>.
@@ -20,4 +20,4 @@
             </form>
         </div>
     </div>
-</x-customer.guest-layout>
+</x-customer.guest-form>

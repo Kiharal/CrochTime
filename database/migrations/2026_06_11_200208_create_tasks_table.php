@@ -2,6 +2,7 @@
 
 use App\Models\Cart_Item;
 use App\Models\Order;
+use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -16,6 +17,7 @@ return new class extends Migration
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Cart_Item::class, 'cart_item_id');
+            $table->foreignIdFor(User::class)->constrained()->cascadeOnDelete();
             $table->enum("Status", ["pending", "transit", "completed", "cancelled", "processing"])->nullable();
             $table->integer("total_time");
             $table->integer("done");

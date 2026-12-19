@@ -1,6 +1,7 @@
       //Replace cartRecord object on client side with server side session
 //Implement safe fetch function
 const csrfToken = document.querySelector('meta[name="csrf-token"]').content
+
 async function UpdateCart(url, item){
 const response = await fetch(url, {
     method: 'POST',
@@ -12,9 +13,38 @@ const response = await fetch(url, {
 return response
 }
 
+async function checkSession(){
+    const response = await fetch('/check/cart', {
+    method: 'GET',
+    headers: {
+        'Content-Type': 'application/json'}
+    });
+    return response
+}
+
 const checkoutBtn = document.getElementById('checkout');
 //IF go to cart(Checkout) button is visible
-checkoutBtn.classList.toggle('hidden', true);
+document.addEventListener('DOMContentLoaded', () => {
+    if(!checkoutBtn){
+        return;
+    }
+    checkSession().
+    then(response => {
+        if(!response.ok){
+            console.log('error on checkout loading')
+            checkoutBtn.classList.toggle('hidden', true)
+
+        }
+        return response.json()
+    }).
+    then(
+        data => {
+            checkoutBtn.classList.toggle('hidden', !data[0])
+            console.log(!data[0])
+        })
+
+})
+
 //determine if delete button is visible
 
 //add and remove items to cart

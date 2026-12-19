@@ -1,4 +1,4 @@
-<x-customer.guest-form method="POST" action="{{ route('customer.register.store') }}" title="Login">
+<x-customer.guest-form method="POST" action="{{ route('customer.register.store') }}" title="Sign up">
     <x-form_element errors="first_name">
         <x-form-label for="first_name">First Name</x-form-label>
         <x-form-input name="first_name" :value="old('first_name')" size="input" required autofocus></x-form-input>
@@ -42,6 +42,6 @@
         type="submit"
             class="z-10 text-s rounded-full bg-gray-50 px-3 py-1.5 font-medium m-5 text-gray-600 hover:bg-green-600 hover:text-white hover:cursor-pointer"
             >
-            Send reset link</button>
+            Sign up</button>
     </div>
 </x-customer.guest-form>

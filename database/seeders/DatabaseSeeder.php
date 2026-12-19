@@ -58,6 +58,9 @@ class DatabaseSeeder extends Seeder
         
         Item::factory(10)->create();
         Customer::factory()->myEmail()->create();
+        $user =User::factory()->myEmail()->create();
+        Item::factory(5)->for($user)->create();
+        
 
     }
 }
