@@ -1,4 +1,4 @@
-<x-customer.guest-layout title="Create account">
+<x-customer.guest-form title="Create account">
     <h1 class="mb-4 text-xl font-semibold">Create your account</h1>
 
     <form method="POST" action="{{ route('customer.register') }}" class="space-y-4">
@@ -16,4 +16,4 @@
             <x-customer.button>Create account</x-customer.button>
         </div>
     </form>
-</x-customer.guest-layout>
+</x-customer.guest-form>
