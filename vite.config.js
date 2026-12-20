@@ -9,6 +9,11 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.js',
+                'resources/css/app.css', 
+                'resources/js/dialog.js',
+                'resources/js/passwordToggle.js',
+                'resources/js/checkout.js',
+                'resources/js/dropdown.js'
             ],
             refresh: true,
         }),

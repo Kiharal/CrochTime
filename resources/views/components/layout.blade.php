@@ -32,7 +32,7 @@
     <div>
         {{ $banner ?? "" }}
     </div>
-    <div  class="dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center">
+    <div  class="dark:bg-[#0a0a0a] text-[#1b1b18] flex items-center lg:justify-center">
         
             {{ $slot }}
         

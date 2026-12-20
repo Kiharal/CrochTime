@@ -31,7 +31,7 @@
         </x-slot:banner>
         <x-customer-button 
             class="z-10 rounded-full bg-teal-950 px-1.5 py-3
-            m-5 text-white hover:bg-yellow-400 hover:text-teal-950 hover:cursor-pointer"
+            m-5 mt-10 text-white hover:bg-yellow-400 hover:text-teal-950 hover:cursor-pointer"
             href="{{ route('custom.create.order', $user) }}">
             <x-bi-shop class="h-6 w-6 inline"/>
             <p class="text-xs text-wrap w-[5nch] inline">CUSTOM ORDER</p>
