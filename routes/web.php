@@ -65,3 +65,10 @@ Auth::routes();
 Route::prefix('customer')->name('customer.')->group(base_path('routes/customer-auth.php'));
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+Route::get('/debug-scheme', fn () => [
+    'is_secure'   => request()->isSecure(),
+    'scheme'      => request()->getScheme(),
+    'x_fwd_proto' => request()->header('x-forwarded-proto'),
+    'asset_url'   => asset('build/test.css'),
+]);
