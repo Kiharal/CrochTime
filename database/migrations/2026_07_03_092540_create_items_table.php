@@ -19,7 +19,7 @@ return new class extends Migration
             #ID FOR BUSINESS OWNER(i.e. CROCHETER)
             $table->foreignIdFor(User::class);
             $table->string("item_name");
-            $table->longText("description");
+            $table->longText("description")->nullable();
             $table->integer('price');
             $table->foreignIdFor(category::class);
             $table->string("image_path")->nullable();

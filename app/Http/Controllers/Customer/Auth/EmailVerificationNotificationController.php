@@ -10,11 +10,11 @@ class EmailVerificationNotificationController extends Controller
 {
     public function store(Request $request): RedirectResponse
     {
-        if ($request->user()->hasVerifiedEmail()) {
+        if ($request->user('customer')->hasVerifiedEmail()) {
             return redirect()->intended(route('launch'));
         }
 
-        $request->user()->sendEmailVerificationNotification();
+        $request->user('customer')->sendEmailVerificationNotification();
 
         return back()->with('status', 'We sent a new verification link to your email address.');
     }

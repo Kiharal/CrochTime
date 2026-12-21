@@ -22,28 +22,19 @@ class RegisteredCustomerController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+        $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.Customer::class],
-            'instagram' => 'nullable|string|max:30',
-            'phone' => ['required', 'string', 'min:10', 'max:20'],
+            'instagram' => ['nullable', 'string', 'max:30', 'unique:'.Customer::class],
+            'phone' => ['required', 'string', 'min:10', 'max:20', 'unique:'.Customer::class],
             'password' => ['required', 'confirmed', Rules\Password::default()],
         ]);
 
-        $customer = Customer::create([
-            'first_name' => $request->first_name,
-            'last_name' => $request->last_name,
-            'phone' => $request->phone,
-            'instagram' => $request->instagram,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        $customer = Customer::create($validated);
 
         // Fires the listener that sends the verification email (Customer::sendEmailVerificationNotification).
         event(new Registered($customer));
-
-        Auth::guard('customer')->login($customer);
 
         return redirect()->route('customer.verification.notice');
     }

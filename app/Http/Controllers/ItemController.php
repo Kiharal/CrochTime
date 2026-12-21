@@ -90,7 +90,7 @@ class ItemController extends Controller
             'colours.*' => 'integer',
             'category' => 'required|integer',
             'image'=>'required|image',
-            'description'=>'required|min:3|max:300',
+            'description'=>'nullable|min:3|max:300',
             'qty' => 'required|integer|between:1,100',
         ]);
 

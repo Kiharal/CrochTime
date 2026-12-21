@@ -1,4 +1,17 @@
 <x-customer.guest-form method="POST" action="{{ route('customer.login.store') }}" title="Login" >
+    @if (session('success'))
+        <div class="alert alert-success bg-green-700 text-white w-100% items-center ">
+          <p>{{ session('success') }}</p>
+        </div>
+      
+      @elseif(session('error'))
+        <div class="alert alert-error bg-red-700 text-white w-100% items-center ">
+          <p>{{ session('error') }}</p>
+        </div>
+      
+      @endif
+       
+
     <x-form_element errors="email">
         <x-form-input name="email" placeholder="Email" size="email" :value="old('email')" required autofocus autocomplete="username" />
     </x-form_element>

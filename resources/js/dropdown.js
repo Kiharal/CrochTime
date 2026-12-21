@@ -13,9 +13,23 @@ const MAX = 10;
     const boxes = [...document.querySelectorAll('.colour-checkbox')];
     const colour_counter = document.getElementById('colour-count');
     const postBtn = document.getElementById('post-btn'); // add this id to your submit button
-
+    
     document.addEventListener('DOMContentLoaded', () => {
+        //Checkbox check
+        const count = dropdown.querySelectorAll('input[type="checkbox"]:checked').length;
+        colour_counter.innerHTML = count
+        //Category check
         
+        document.getElementById('image').addEventListener('change', function () {
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = document.getElementById('preview')
+                img.src = e.target.result
+                img.classList.toggle('hidden', false);
+            }
+            reader.readAsDataURL(this.files[0])
+        });
+               
         addEventListener('change', (e) => {
             if(dropdown.contains(e.target)){
                 const count = dropdown.querySelectorAll('input[type="checkbox"]:checked').length;
@@ -41,6 +55,20 @@ const MAX = 10;
             }
         
         })
+        const url = cat_dropdown.querySelector('input[type="radio"]:checked').dataset.url
+            priceCategory(url)
+            .then(response =>{
+                if(!response.ok){
+                    return new Error('Failed category input: bomboclaaat');
+                }
+                return response.json()
+            })
+            .then(data => {
+
+                cat_dropdown.querySelector('#category_type').innerHTML = data['category']
+                cat_dropdown.querySelector('#category_prices').innerHTML = `:Between Ksh${data['min']} - Ksh${data['max']}`
+            })
+
 
     })
 

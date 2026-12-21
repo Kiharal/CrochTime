@@ -18,7 +18,6 @@ return Application::configure(basePath: dirname(__DIR__))
             '/callback',
             '/api/setTable'
         ]);
-        $middleware->trustProxies('*');
         $middleware->redirectGuestsTo(function (Request $request){
             $middlewares = $request->route()?->gatherMiddleware() ?? [];
 

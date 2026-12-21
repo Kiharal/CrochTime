@@ -1,4 +1,5 @@
-<div class="mt-2">
+<div class="mt-2 flex items-center justify-center">
+    <img id="preview" class="hidden h-50 md:h-50 px-3 md:rounded-lg md:w-50 w-50 image-contain rounded-full">
     <input type="file"
     id="image" 
     name="image"

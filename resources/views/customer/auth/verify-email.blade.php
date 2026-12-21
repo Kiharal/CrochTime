@@ -1,36 +1,44 @@
-<x-layout title="Log in" nav="">
-    <h1 class="mb-4 text-xl font-semibold">Verify email</h1>
-
-    <form method="POST" action="{{ route('customer.login') }}" class="space-y-4">
-        @csrf
-        <x-form_element errors="email">
-            <x-form-input placeholder="Email" name="email" label="Email" type="email" required autofocus autocomplete="username" ></x-form-input>
-        </x-form_element>
-
-        <x-form_element errors="password">
-
-            <x-form-input placeholder="Password" name="password" label="Password" type="password" required autocomplete="current-password" ></x-form-input>
-        </x-form_element>
-
-        <label class="flex items-center gap-2 text-sm text-gray-600">
-            <input type="checkbox" name="remember" class="rounded border-gray-300 text-indigo-600">
-            Keep me logged in
-        </label>
-
-        <div class="flex items-center justify-between">
-            <a href="{{ route('customer.password.request') }}" class="text-sm text-indigo-600 hover:underline">
-                Forgot your password?
-            </a>
-            <button
-                type="submit"
-                 class="z-10 text-s rounded-full bg-gray-50 px-3 py-1.5 font-medium m-5 text-gray-600 hover:bg-green-600 hover:text-white hover:cursor-pointer"
-                 >
-                 Log in</button>
+<x-layout title="Verify email" nav="">
+    @if (session('success'))
+        <div class="alert alert-success bg-green-700 text-white w-100% items-center ">
+          <p>{{ session('success') }}</p>
         </div>
-    </form>
-
-    <p class="mt-6 text-center text-sm text-gray-600">
-        New here?
-        <a href="{{ route('customer.register') }}" class="text-indigo-600 hover:underline">Create an account</a>
-    </p>
+      
+      @elseif(session('error'))
+        <div class="alert alert-error bg-red-700 text-white w-100% items-center ">
+          <p>{{ session('error') }}</p>
+        </div>
+      
+      @endif
+    
+    <div class="grid grid-cols-1 place-items-center">
+        <div class="mt-20">
+            
+        <h1 class="mb-4 text-xl font-semibold">Verify your email</h1>
+    
+        <p class="mb-4 text-sm text-gray-600">
+            Thanks for signing up! Click the link we emailed you to verify your address.
+        </p>
+    
+        @if (session('status') == 'verification-link-sent')
+            <p class="mb-4 text-sm text-green-600">
+                A new verification link has been sent to your email address.
+            </p>
+        @endif
+    
+        <div class="flex items-center justify-between">
+            <form method="POST" action="{{ route('customer.verification.send') }}">
+                @csrf
+                <button type="submit" class="text-sm text-indigo-600 hover:underline">
+                    Resend verification email
+                </button>
+            </form>
+    
+            <form method="POST" action="{{ route('customer.logout') }}">
+                @csrf
+                <button type="submit" class="text-sm text-gray-600 underline">Log out</button>
+            </form>
+        </div>
+        </div>
+    </div>
 </x-layout>

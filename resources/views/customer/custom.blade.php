@@ -12,12 +12,12 @@
             <div>
                 <x-form_element errors="image">
                     <x-form-label for="image">Item Image</x-form-label>
-                    <x-form-image-in></x-form-image-in>
+                    <x-form-image-in :value="old('image')"></x-form-image-in>
                     
                 </x-form_element>
                 <x-form_element errors="'item_name">
                     <x-form-label for="item_name">Item Name</x-form-label>
-                    <x-form-input id="item_name" type="text" name="item_name" ></x-form-input>
+                    <x-form-input :value="old('item_name')" id="item_name" type="text" name="item_name" ></x-form-input>
 
                 </x-form_element>
                 
@@ -69,13 +69,13 @@
 
                 <x-form_element errors="qty">
                     <x-form-label for="qty">Quantity</x-form-label>
-                    <x-form-input id="qty" name="qty" size="number"></x-form-input>
+                    <x-form-input :value="old('qty')" id="qty" name="qty" size="number"></x-form-input>
                 </x-form_element>
 
                 <x-form_element errors="description">
                     <x-form-label for="description">Description</x-form-label>
                     <!-- JS for required -->
-                    <x-form-input size="textarea" id="description" type="description" name="description" ></x-form-input>
+                    <x-form-input :value="old('description')" size="textarea" id="description" type="description" name="description" ></x-form-input>
                     
                 </x-form_element>
             </div>
