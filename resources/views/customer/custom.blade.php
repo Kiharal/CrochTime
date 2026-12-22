@@ -1,10 +1,6 @@
 <x-layout>
     <x-slot name="nav">
-        <x-nav-block>
-            
-            <x-nav-link href="{{ route('launch') }}">Varierty</x-nav-link>   
-            
-        </x-nav-block>
+        <x-customer-nav></x-customer-nav>
     </x-slot>
     <div class="container">
         <x-form action=" {{ route('custom.create.store', $user) }} " method="POST" enctype="multipart/form-data">
