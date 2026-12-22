@@ -1,7 +1,4 @@
 fastapi
 uvicorn[standard]
 requests
-hashlib
-hmac
-logging
-hhtpx
+httpx
