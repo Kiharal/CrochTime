@@ -2,7 +2,7 @@
   <div>
     
     <x-slot:nav>
-      <x-customer-nav href="{{ route('launch') }}" class="hover:cursor-pointer">
+      <x-customer-nav class="hover:cursor-pointer">
         <a
             class="z-10 rounded-full bg-teal-950 px-1.5 py-3
             m-5 text-white hover:bg-yellow-400 hover:text-teal-950 hover:cursor-pointer"

@@ -1,6 +1,7 @@
 <x-layout>
     <x-slot name="nav">
-        <x-customer-nav></x-customer-nav>
+        <x-customer-nav
+        href="{{ route('owner.show', $user) }}"></x-customer-nav>
     </x-slot>
     <div class="container">
         <x-form action=" {{ route('custom.create.store', $user) }} " method="POST" enctype="multipart/form-data">

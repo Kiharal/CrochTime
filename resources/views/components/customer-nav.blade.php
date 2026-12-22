@@ -1,7 +1,9 @@
 
 <x-nav-block :nav="true">
     <div class="right-0 items-center inline-block absolute p-5 ">
-        <a {{ $attributes->merge(['class'=>'p-0']) }}>
+        <a {{ $attributes->merge([
+            'class'=>'p-0',
+            'href'=>route('launch')]) }}>
             <img src="{{ asset('banners/welcome.jpg') }}" class="md:h-15 h-10 object-contain inline-block mx-auto">
         </a>
         {{ $slot }}
