@@ -1,7 +1,8 @@
-<x-nav-block class="bg-teal-950">
+
+<x-nav-block :nav="true">
     <div class="right-0 items-center inline-block absolute p-5 ">
         <a {{ $attributes->merge(['class'=>'p-0']) }}>
-            <img src="{{ asset('banners/welcome.jpg') }}" class="h-15 object-contain inline-block mx-auto">
+            <img src="{{ asset('banners/welcome.jpg') }}" class="md:h-15 h-10 object-contain inline-block mx-auto">
         </a>
         {{ $slot }}
         @guest('customer')

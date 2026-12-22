@@ -1,11 +1,6 @@
 <x-layout>
     <x-slot name="nav">
-        <x-nav-block>
-            
-            <x-nav-link href="{{ route('task.index') }}">Check orders</x-nav-link>   
-            <button class="create">Set working time</button>
-            
-        </x-nav-block>
+        <x-owner-nav/>
     </x-slot>
     <div class="container">
         <x-form action=" {{ route('item.store') }} " method="POST" enctype="multipart/form-data">
