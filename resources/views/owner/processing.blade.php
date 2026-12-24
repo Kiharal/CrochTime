@@ -10,7 +10,7 @@
         
         window.Echo.channel(`api.timetable_set.${id}`)
         .listen('ShowTable', (event) => {
-            window.location.assign(event.redirect_url;)
+            window.location.assign(event.redirect_url)
             console.log(event.message)
         })
         
