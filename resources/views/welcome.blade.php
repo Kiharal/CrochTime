@@ -10,7 +10,7 @@
             <thead class="block">
                 <tr class="block bg-green-400 text-white place-items-center
             grid place-items-center px-5 py-4 shadow-md rounded-t-lg gap-x-10
-             grid-cols-1 lg:grid-cols-5">
+              grid-cols-5">
                     <th>TASK ID</th>
                     <th>Time Fow Work</th>
                     <th>Status</th>
@@ -19,8 +19,8 @@
             </thead>
             <tbody>
                 @foreach ($current as $task)
-                <tr class="grid grid-cols-1 border-t border-gray-200 place-items-center
-            gap-x-10 lg:grid-cols-4">
+                <tr class="grid  border-t border-gray-200 place-items-center
+            gap-x-10 grid-cols-4">
                     <td>
                         <a href="#">{{ $task->task_id }}</a>
                     </td>
@@ -38,7 +38,7 @@
             <thead class="block">
                 <tr class="block bg-red-400 text-white place-items-center
             grid place-items-center px-5 py-4 shadow-md rounded-t-lg gap-x-10
-             grid-cols-1 lg:grid-cols-4">
+              grid-cols-4">
                     <th>TASK ID</th>
                     <th>Time Fow Work</th>
                     <th>Status</th>
@@ -47,8 +47,8 @@
             </thead>
             <tbody>
                 @foreach ($extra as $task)
-                <tr class="grid grid-cols-1 border-t border-gray-200 place-items-center
-            gap-x-10 lg:grid-cols-4">
+                <tr class="grid  border-t border-gray-200 place-items-center
+            gap-x-10 grid-cols-4">
                     <td>
                         <a href="#">{{ $task->task_id}}</a>
                     </td>
