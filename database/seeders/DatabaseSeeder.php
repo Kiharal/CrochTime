@@ -56,10 +56,7 @@ class DatabaseSeeder extends Seeder
 
         //Load factories
         $this->call(ColorItemSeeder::class);
-        Item::factory(10)->create();
-        Customer::factory()->myEmail()->create();
-        $user =User::factory()->myEmail()->create();
-        Item::factory(5)->for($user)->create();
+        $this->call(barbItemSeeder::class);
         
 
     }
