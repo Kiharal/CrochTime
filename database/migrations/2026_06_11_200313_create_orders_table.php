@@ -27,6 +27,7 @@ return new class extends Migration
             $table->integer('grandtotal');
             $table->foreignIdFor(Customer::class)->constrained()->cascadeOnDelete();
             $table->timestamps();
+
         });
     }
 

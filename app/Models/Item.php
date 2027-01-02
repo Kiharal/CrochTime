@@ -50,9 +50,9 @@ class Item extends Model
         return $this->hasMany(Review::class);
     }
 
-    public function likes(): HasMany
+    public function likers(): BelongsToMany
     {
-        return $this->hasMany(Like::class);
+        return $this->belongsToMany(Customer::class, 'likes')->withTimestamps();
     }
 
     public function category(): BelongsTo

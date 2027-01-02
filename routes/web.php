@@ -13,6 +13,10 @@ use App\Http\Controllers\ItemController;
 Route::get('/feed', [ItemController::class, 'index'])->name('launch');
 Route::get('/feed/{item}/post', [ItemController::class, 'show'])->name('item.show');
 Route::get('feed/@{id}/posts', [ItemController::class, 'showIndex'])->name('owner.show');
+Route::middleware('auth:customer')->group(function () {
+    Route::post('item/{item}/like', [CartController::class, 'likeItem'])->name('like.item');
+    Route::delete('item/{item}/like', [CartController::class, 'unlikeItem'])->name('like.item');
+}) ;
 
 //Custom Order
 Route::get('feed/category/{id}/prices', [ItemController::class, 'getPrices'])->name('category.prices');

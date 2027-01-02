@@ -43,7 +43,7 @@ class ItemFactory extends Factory
             'image_path' => $result[0]['urls']['small'],
             'item_name' => $this->faker->word,
             'category_id' => random_int(1, 20),
-            'like_count' => 0,
+            'like_count' => 999,
             'is_active' => true,
         ];
     }

@@ -2,9 +2,10 @@
 //Implement safe fetch function
 const csrfToken = document.querySelector('meta[name="csrf-token"]').content
 
-async function UpdateCart(url, item){
+async function UpdateCart(url, item, method=null){
+    method = method ? method : 'POST'
 const response = await fetch(url, {
-    method: 'POST',
+    method: method,
     headers: {
         'Content-Type': 'application/json',
     'X-CSRF-TOKEN': csrfToken},
@@ -13,6 +14,22 @@ const response = await fetch(url, {
 return response
 }
 
+async function like(url, method = 'POST') {
+    const res = await fetch(url, {
+        method,
+        headers: {
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+        },
+    });
+
+    if (res.status === 401) {
+        window.location.href = '/customer/login';
+    }
+    if (!res.ok) throw new Error(`Like failed: ${res.status}`);
+
+    return res.json();
+}
 async function checkSession(){
     const response = await fetch('/check/cart', {
     method: 'GET',
@@ -31,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
     checkSession().
     then(response => {
         if(!response.ok){
-            console.log('error on checkout loading')
             checkoutBtn.classList.toggle('hidden', true)
 
         }
@@ -40,7 +56,6 @@ document.addEventListener('DOMContentLoaded', () => {
     then(
         data => {
             checkoutBtn.classList.toggle('hidden', !data[0])
-            console.log(!data[0])
         })
 
 })
@@ -50,7 +65,18 @@ document.addEventListener('DOMContentLoaded', () => {
 //add and remove items to cart
 document.addEventListener('click', function (event){
 {
-
+    //like feature
+    const like_btn = event.target.closest('#likeBtn')
+    if(like_btn){
+        const url = like_btn.dataset.url
+        const method = like_btn.getAttribute('aria-pressed') == 'true' ?  'DELETE' : 'POST'
+        like(url, method)
+        .then (data => {
+            like_btn.setAttribute('aria-pressed', data.liked)
+            like_btn.querySelector('#like_count').textContent = data.count >= 1000 ? (data.count / 1000).toFixed(1) + 'K' : data.count
+        })
+        .catch(console.error)
+    }
     //To add an item
     /*
       To improve customer view speed work on the optimistic loading for the cart number
