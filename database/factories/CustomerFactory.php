@@ -44,8 +44,8 @@ class CustomerFactory extends Factory
     }
     public function ndEmail(): static{
         return $this->state(fn ($attributes) => [
-            'email' => 'shawnnjenga8@gmail.com',
-            'password' => 'password',
+            'email' => 'barbisanaries@gmail.com',
+            'password' => 'crochetwithbarb@123',
         ]);
     }
 }
