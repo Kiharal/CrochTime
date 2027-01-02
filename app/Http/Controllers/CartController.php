@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\NewFullOrder;
 use App\Models\Cart;
 use App\Models\Cart_Item;
+use App\Models\Customer;
 use App\Models\Item;
 use App\Models\Order;
 use App\Models\Task;
@@ -110,6 +111,32 @@ class CartController extends Controller
                 'count' => empty($cart),
                 ]);
         }
+    }
+
+    public function likeItem(Item $item){
+        if(Auth::guard('customer')->check()){
+            $result = $item->likers()->syncWithoutDetaching(auth('customer')->id());
+            if($result['attached']){
+                $item->increment('like_count');
+            }
+            return json_encode([
+                'count' => $item->like_count,
+                'liked' => true
+                ]);
+        }
+        return redirect()->route('customer.login');
+    }
+
+    public function unlikeItem(Item $item){
+        if(Auth::guard('customer')->check()){
+
+            $result = $item->likers()->detach(Auth::guard('customer')->id());
+            if($result){
+                $item->decrement('like_count');
+                return json_encode(['count' => $item->like_count, 'liked' => false]);
+            }
+        }
+        return redirect()->route('customer.login');
     }
 
     public function deleteItem(Request $request){

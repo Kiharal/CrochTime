@@ -22,7 +22,7 @@ class CustomerFactory extends Factory
             'first_name' => fake()->firstName(),
             'last_name' => fake()->lastName(),
             'phone' => fake()->phoneNumber(),
-            'instagram' => fake()->word(),
+            'instagram' => fake()->unique()->word(),
             'password' => 'password',
             'email' => fake()->email(),
             'remember_token' => Str::random(10),
@@ -39,6 +39,12 @@ class CustomerFactory extends Factory
     public function myEmail(): static{
         return $this->state(fn ($attributes) => [
             'email' => 'pharoahm50@gmail.com',
+            'password' => 'password',
+        ]);
+    }
+    public function ndEmail(): static{
+        return $this->state(fn ($attributes) => [
+            'email' => 'shawnnjenga8@gmail.com',
             'password' => 'password',
         ]);
     }
