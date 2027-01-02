@@ -24,8 +24,13 @@
       @foreach ($cart as $key => $item)
 <article class="lg:flex lg:items-center lg:justify-between">
     <div class="relative m-5  w-100  inset-0">
+        @if(filter_var($item['image_path'], FILTER_VALIDATE_URL))
+          <img src="{{ $item['image_path'] }}" 
+          class="w-70 h-40 rounded-md flex-shrink-0">
+        @else
           <img src="{{ asset('storage/' . $item['image_path']) }}" 
           class="w-70 h-40 rounded-md flex-shrink-0">
+        @endif
 
     </div>
   <div class="min-w-0 flex-1">
