@@ -15,7 +15,7 @@ Route::get('/feed/{item}/post', [ItemController::class, 'show'])->name('item.sho
 Route::get('feed/@{id}/posts', [ItemController::class, 'showIndex'])->name('owner.show');
 Route::middleware('auth:customer')->group(function () {
     Route::post('item/{item}/like', [CartController::class, 'likeItem'])->name('like.item');
-    Route::delete('item/{item}/like', [CartController::class, 'unlikeItem'])->name('like.item');
+    Route::delete('item/{item}/like', [CartController::class, 'unlikeItem']);
 }) ;
 
 //Custom Order
