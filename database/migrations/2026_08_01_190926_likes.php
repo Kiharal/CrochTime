@@ -15,17 +15,20 @@ return new class extends Migration
     {
         Schema::create('likes', function (Blueprint $table)
         {
-            $table->id();
             $table->foreignIdFor(Item::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Customer::class)->constrained();
+            $table->timestamps();
+
+            $table->primary(['item_id', 'customer_id']);
         });
         Schema::create('reviews', function (Blueprint $table)
         {
-            $table->id();
             $table->integer('rating');
             $table->longText('comment');
             $table->foreignIdFor(Item::class)->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Customer::class)->constrained();
+
+            $table->primary(['item_id', 'customer_id']);
         });
     }
 

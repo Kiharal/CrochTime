@@ -25,13 +25,7 @@ html body{
 
 .nav-block {
     font-family: lora, serif;
-    background-color: #003049;
-    color: #EAE2B7;
-    font-family: Arial, Helvetica, sans-serif;
-    display: block;
-    width: 100%;
-
-    
+    font-family: Arial, Helvetica, sans-serif;  
 }
 
 .nav-container {
@@ -42,7 +36,7 @@ html body{
 
 .nav-items {
     font-family: lora, serif;
-    font-size: 20px;
+    font-size: 17px;
 }
 
 .create  {

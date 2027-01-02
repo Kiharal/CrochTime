@@ -4,8 +4,8 @@
     </x-slot>
     <x-table-block>
        <thead class="block">
-            <tr class="grid place-items-center px-5 py-4 shadow-md rounded-t-lg bg-orange-200 gap-x-10
-             grid-cols-1 lg:grid-cols-5">
+            <tr class="grid place-items-center px-5 py-4 shadow-md 
+            rounded-t-lg bg-orange-200 md:gap-x-10 grid-cols-5">
                 <th class="justify-self-start">Order ID</th>
                 <th>Order Status</th>
                 <th>Due date</th>
@@ -14,7 +14,7 @@
        </thead>
        <tbody class="block">
            @foreach ($tasks as $task)
-           <tr class="grid grid-cols-1 lg:grid-cols-5 border-t 
+           <tr class="grid grid-cols-5 border-t 
             border-gray-200 place-items-center gap-x-5 py-0">
                 <td class="group relative justify-self-start hover:cursor-pointer">
                     <span class="font-semibold underline">O{{ $task->order_id }}CR{{ $task->cart_item_id }}</span>

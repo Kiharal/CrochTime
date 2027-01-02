@@ -26,8 +26,13 @@ class ItemController extends Controller
     //Customer side
     public function index(){
         
-        $items = Item::with('user:id,name,role,avatar,username')
+        $items = Item::join('users', 'users.id', '=', 'items.user_id')
+                ->select('items.*', 'users.name', 'users.avatar', 'users.role', 'users.username')
                 ->where('is_active', '=', true)
+                ->withCount('likers')
+                ->withExists(['likers as liked' => fn ($q) =>
+                 $q->WhereKey(Auth::guard('customer')->id())
+                 ])
                 ->latest()
                 ->get();
 
@@ -43,7 +48,9 @@ class ItemController extends Controller
 
     public function showIndex($id){
         $user = User::where('username', '=', $id)->first();
-        $items = Item::with('user:id,name,role,avatar')
+        $items = Item::join('users', 'users.id', '=', 'items.user_id')
+                ->select('items.*', 'users.name',
+                'users.role', 'users.avatar', 'users.username')
                 ->where('user_id', '=', $user->id)
                 ->latest()
                 ->paginate(14);

@@ -9,8 +9,8 @@
         "php": "~8.5.0",
         "ext-exif": "*",
         "ext-gd": "*",
+        "ext-pdo_mysql": "*",
         "ext-zip": "*",
-        "ext-pdo_mysql": "*",        
         "blade-ui-kit/blade-heroicons": "^2.7",
         "davidhsianturi/blade-bootstrap-icons": "^2.2",
         "edsdk/flmngr-server-php": "^1.6",
@@ -19,6 +19,7 @@
         "laravel/tinker": "^2.10.1",
         "laravel/ui": "^4.6",
         "phpoffice/phpspreadsheet": "^5.9",
+        "predis/predis": "^3.8",
         "psr/simple-cache": "1.0",
         "pusher/pusher-php-server": "^7.3",
         "unsplash/unsplash": "^3.2"

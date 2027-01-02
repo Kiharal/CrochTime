@@ -4,7 +4,9 @@ namespace Database\Factories;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Http\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Unsplash\HttpClient;
 use Unsplash\Search;
@@ -67,6 +69,19 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email' => 'pharoahm50@gmail.com',
             'password' => Hash::make('password')
+        ]);
+    }
+
+    public function barb(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'email' => 'barbisanaries@gmail.com',
+            'password' => 'crochetwithbarb@123',
+            'username' => 'crochetwithbarb',
+            'banner' => Storage::disk('public')->putFileAs(
+            'banners',
+            new File(database_path('factories/banners/barb.jpg')),
+            'barb.jpg'),
         ]);
     }
 }
