@@ -41,14 +41,9 @@
                     Close
                 </a>
                 
-                <div class="p-3">
-                    @if (filter_var($item->image_path, FILTER_VALIDATE_URL))
-                        <img src="{{ $item->image_path }}"
-                        class="max-w-100 rounded-xl object-contain">
-                    @else
+                <div class="p-3">                    
                         <img src="{{ asset('storage/' . $item->image_path) }}"
                         class="max-w-100 rounded-xl object-contain">
-                    @endif
                 </div>
                 <div 
                 class="block z-10 px-3 py-1.5 rounded-full font-medium m-5 text-gray-600 hover:bg-teal-950 hover:text-white hover:cursor-pointer">

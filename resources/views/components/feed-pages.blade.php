@@ -60,11 +60,7 @@
         </div>
       </div>
       <div class="relative mt-8 flex items-center gap-x-4 justify-self-end">
-        @if(!filter_var($item->avatar, FILTER_VALIDATE_URL))
           <img src="{{ asset('storage/' . $item->avatar) }}">
-        @else
-          <img src="{{ $item->avatar }}" class="rounded-full w-5 h-5 object-fit" />
-        @endif
         <div class="text-sm/6">
           <p class="font-semibold text-gray-900">
             <a href="{{ route('owner.show', $item->username) }}">
