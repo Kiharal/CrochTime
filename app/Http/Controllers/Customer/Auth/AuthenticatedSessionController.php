@@ -20,19 +20,20 @@ class AuthenticatedSessionController extends Controller
 
     public function store(LoginRequest $request)
     {
-        $validated = $request->validate([
-            'email' => 'required',
-            'password' => ['required', Rules\Password::default()]
+       $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
-
-        if(Auth::guard('customer')->attempt($validated)){
+        
+        if (Auth::guard('customer')->attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->intended(route('launch'));
         }
         
-        return redirect()->back()
-        ->withErrors(['email' => __('auth_failed'), 'password' => 'Wrong password'])->withOnly('email');
-
+        return back()
+            ->withInput($request->only('email'))
+            ->withErrors(['email' => __('auth.failed')]);
+        
 
     }
 
@@ -42,7 +43,8 @@ class AuthenticatedSessionController extends Controller
 
         // Deliberately not session()->invalidate(): that flushes the whole session and
         // would also log this browser out of the manufacturer guard.
-        $request->session()->invalidate();
+        $request->session()->regenerate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('launch');
     }

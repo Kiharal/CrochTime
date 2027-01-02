@@ -28,7 +28,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->redirectUsersTo(function (Request $request){
             $middlewares = $request->route() ?->gatherMiddleware() ?? [];
-            dd($middlewares);
+            
             return in_array('guest:customer', $middlewares) ?
                 route('launch') :
                 route('task.index');
